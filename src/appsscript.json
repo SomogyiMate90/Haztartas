@@ -1,0 +1,20 @@
+{
+  "timeZone": "Europe/Budapest",
+  "dependencies": {
+  },
+  "exceptionLogging": "STACKDRIVER",
+  "runtimeVersion": "V8",
+  "sheets": {
+    "macros": [{
+      "menuName": "Doterre olajok",
+      "functionName": "Doterreolajok",
+      "defaultShortcut": "Ctrl+Alt+Shift+4"
+    }, {
+      "menuName": "bevásárlóListaTörlés",
+      "functionName": "myFunction"
+    }, {
+      "menuName": "smile_ikTörlése",
+      "functionName": "myFunction1"
+    }]
+  }
+}

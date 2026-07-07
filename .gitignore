@@ -1,0 +1,8 @@
+/node_modules
+
+/.vscode
+/.continue
+
+/.clasp.json
+
+/src/config/config.js
