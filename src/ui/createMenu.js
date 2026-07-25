@@ -12,7 +12,8 @@ function createMenu(){
     .addToUi();
 
     ui.createMenu("Bevásárló lista")
-    .addItem("Bevásárló list törlése", "groceryListRemove")
+    .addItem("Bevásárló lista törlése", "groceryListRemove")
+    .addItem("Rossmann lista törlése", "drogStoreListRemove")
     .addToUi()
 }
 
@@ -20,3 +21,8 @@ function createMenu(){
  * @description Élelmiszer bolt lista törlése
  */
     const groceryListRemove = () => shopingListRemove("A3:B610")
+
+/**
+ * @description Drogéria bolt lista törlése
+ */
+    const drogStoreListRemove = () => shopingListRemove("C3:D610")
