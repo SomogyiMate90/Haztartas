@@ -96,11 +96,31 @@ function sortFinances(){
 
         financesSH.clearContents();
 
+        const dataRows = financesSH.getMaxRows();
+
+        Logger.log(dataRows)
+
+        // Chekboxok beállítása
+        financesSH
+            .getRange(2, 4, dataRows, 1)
+            .insertCheckboxes("Bevétel", "Kiadás");
+
+        financesSH
+            .getRange(2, 5, dataRows, 1)
+            .insertCheckboxes()
+            .insertCheckboxes("FIX", "HAMIS");
+
         financesSH.getRange(1,1,newTable.length,newTable[0].length).setValues(newTable);
 
         const choose =  alertMsg({ title :"Kérem válasszon!",msg:"Szeretné a régi hónapokat elrejteni?", btnTypes:  "YES-NO"})
 
-        if(!choose) return;
+        const startRow = 2;
+        let endRow = 2;
+
+        if(!choose){
+            financesSH.showRows(startRow,dataRows-1)
+            return;
+        } 
 
         if(choose){
 
@@ -112,9 +132,6 @@ function sortFinances(){
                 now.getMonth(),
                 1
             );
-
-            const startRow = 2;
-            let endRow = 2;
 
             for (const row of newTable) {
 
